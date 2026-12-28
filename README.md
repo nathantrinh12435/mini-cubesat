@@ -2,7 +2,7 @@
 
 A small, low-budget, educational CubeSat built around an ESP32. The goal is to learn how the parts of a satellite work together by building one: sensing, logging, power and telemetry.
 
-**Status:** learning ESP32 C++ fundamentals. Sensor code is next.
+**Status:** finished reviewing ESP32 C++ fundamentals. Sensor code is next, after strings and structs.
 
 ## Hardware
 
@@ -21,7 +21,8 @@ A small, low-budget, educational CubeSat built around an ESP32. The goal is to l
 
 - [x] C++ basics on the ESP32: Serial, variables, logic, loops, functions, arrays
 - [x] Buttons, PWM and non-blocking `millis()` timing
-- [ ] Review of the basics
+- [x] Review of the basics
+- [ ] `switch`, strings and structs
 - [ ] Read the BME280 and MPU6050 over I2C
 - [ ] Combine readings into a telemetry packet
 - [ ] Log data to an SD card
@@ -33,6 +34,6 @@ A small, low-budget, educational CubeSat built around an ESP32. The goal is to l
 ## Repo layout
 
 - [`LEARNING_LOG.md`](LEARNING_LOG.md): what I learned, by date, including bugs I found
-- [`learning/`](learning): practice sketches, sorted by level and part
+- [`learning/`](learning): practice sketches. `level-0` to `level-2` are the originals from October, and `review` has the December rewrites, sorted by day
 
 To run a sketch, open its `.ino` file in the Arduino IDE, select your ESP32 board, upload, and set the Serial Monitor to 115200 baud. The sketches use the LED on GPIO 2 and the BOOT button on GPIO 0.

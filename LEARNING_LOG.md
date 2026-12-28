@@ -2,6 +2,55 @@
 
 Newest entries first. Dates before December 24 come from when each sketch was last saved.
 
+## 2026-12-27: millis() timing and libraries (review day 7)
+
+- Replaced `delay()` with the timer pattern `if (now - lastTime >= interval)`, so an LED can blink while a button is still being read.
+- Ran two timers at once, each with its own last-time variable.
+- Built slow and fast blink modes from one timer and an `interval` variable that the button changes, then split it into `readButton()` and `updateBlink()`.
+- Used `WiFi.h` to print the board's MAC address.
+
+**Bugs fixed:** the LED flickered nonstop because its timer never saved `lastTime = now`. The first version of the two modes also had a separate copy of the timer for each speed, which one variable replaced.
+
+This finishes the review of the basics. Next: `switch`, strings and structs, then the sensors.
+
+## 2026-12-26: Loops, functions, arrays, buttons and PWM (review days 3, 5 and 6)
+
+- Used `for` when the number of repeats is known and `while` when only the stopping point is.
+- Wrote functions with inputs and return values, including `flash(times, ms)`, an SOS blinker and a raw-to-voltage converter.
+- Stored values in arrays and got the length with `sizeof`.
+- Read a button with `INPUT_PULLUP`, and counted a long hold as one press by comparing it with the last state.
+- Faded an LED, and stepped its brightness through an array.
+
+**Bugs fixed**
+
+| Sketch | Problem | Fix |
+|---|---|---|
+| `day-5/q3_volts` | 3.3 and 3.4 stored in `int`, so both became 3 and 4095 read as 3.0 V | `float` |
+| `day-5/q5_heat` | Temperature changed before printing, and stopped rising once hot | Print first, then change it once at the end of `loop()` |
+| `day-6/q2_fade` | `delay(1000/255)` is whole-number division, so the fade took 1.5 s instead of 2 s | `delay(4)` |
+
+## 2026-12-25: Operators and if/else (review day 2)
+
+- Used `/` and `%` for uptime, and `printf` to print a full line at once.
+- Printed comparisons directly as 1 or 0 flags, joined with `&&`.
+- Wrote temperature and battery status checks with `if` / `else if` / `else`.
+
+**Bugs fixed (on December 26)**
+
+| Sketch | Problem | Fix |
+|---|---|---|
+| `day-2/q2_flags` | The in-range flag tested the packet count instead of the temperature | Test `temp`, including both end values |
+| `day-2/q3_heat` | LED never turned on, and nothing ran at exactly 40 | Turn it on in the hot branch, and use `<=` |
+| `day-2/q4_battery` | Exactly 3.7 and 3.4 matched no branch | `>=` |
+
+**Still to change:** `day-2/q1_uptime` names a variable `time`, which clashes with a built-in name on a real ESP32. It needs renaming before uploading.
+
+## 2026-12-24: Sketch structure, Serial and variables (review day 1)
+
+- Rewrote the first blink, Serial and telemetry sketches from scratch.
+- Created variables once, globally, so counters keep their value. This was a bug in the October version.
+- Started using a browser-based ESP32 simulator to test code without uploading each time. The review sketches were run there, not yet on the real board.
+
 ## 2026-12-24: Repo set up, review planned
 
 - Moved all 27 practice sketches into this repo.
