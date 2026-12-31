@@ -2,6 +2,43 @@
 
 Newest entries first. Dates before December 24 come from when each sketch was last saved.
 
+## 2026-12-30: WiFi, web pages and reading the BME280
+
+- Connected to WiFi, and blinked an LED until it was online.
+- Hosted web pages with `WebServer`, including `/on` and `/off` pages that control an LED.
+- Built a page from a `String`, turning a telemetry packet into labelled lines that reload every 2 seconds.
+- Read temperature, humidity and pressure with the Adafruit BME280 library, and put them in the packet in place of random numbers.
+- Used the result of `bme.begin()` to tell whether the sensor is there, and tried again in `loop()` if it wasn't.
+
+These sketches ran in the browser simulator, which has a simulated BME280, and compile for the ESP32. The web pages haven't been recorded on the real board yet.
+
+**Bugs fixed**
+
+| Sketch | Problem | Fix |
+|---|---|---|
+| First web page | The page never loaded, because `loop()` was empty | `server.handleClient()` in `loop()` |
+| `3-wifi-web/q1_connection_light` | LED was off after connecting, because the last blink ended on `LOW` | Turn it on after the loop |
+| `4-bme280/q3_real_readings_page` | Page said the sensor was fine when it was unplugged | Set `sensorOk` to `false` in that branch |
+| `4-bme280/q3_real_readings_page` | Pressure showed about 99210 instead of 992.1 | Divide by 100 to go from Pa to hPa |
+| `4-bme280/q3_real_readings_page` | Page type was `text.html` | `text/html` |
+
+## 2026-12-29: Soldering and wiring the sensors
+
+- Soldered for the first time: header pins on the MPU6050 and the BME280.
+- Wired both to the real ESP32 on the same four pins: 3V3, GND, SCL on GPIO 22 and SDA on GPIO 21. They can share the two I2C wires because each has its own address.
+- MPU6050 test: `az` read about 1.03 g sitting still, which is gravity, and all three axes changed when tilted. `ax` rests at about -0.10 g, which still needs correcting.
+- BME280 test: the chip ID confirmed it's a BME280, not the BMP280, which has no humidity sensor.
+
+**Problem found:** the BME280 froze on 21.90 C, 92.3 % and 746.7 hPa. Those numbers fit a sensor that is asleep and sending placeholder values. It now gives changing readings.
+
+## 2026-12-28: Structs, strings and CSV
+
+- Grouped readings into a `Packet` struct, and wrote functions that return one and take one in.
+- Built text with `snprintf`, and returned it from a function as a `String`.
+- Turned packets into CSV lines with a header row, once per second, using `millis()`.
+
+**Bugs fixed:** the CSV header had 9 names for 10 values, because the status column was missing.
+
 ## 2026-12-27: millis() timing and libraries (review day 7)
 
 - Replaced `delay()` with the timer pattern `if (now - lastTime >= interval)`, so an LED can blink while a button is still being read.
