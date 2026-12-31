@@ -10,7 +10,7 @@ Newest entries first. Dates before December 24 come from when each sketch was la
 - Read temperature, humidity and pressure with the Adafruit BME280 library, and put them in the packet in place of random numbers.
 - Used the result of `bme.begin()` to tell whether the sensor is there, and tried again in `loop()` if it wasn't.
 
-These sketches ran in the browser simulator, which has a simulated BME280, and compile for the ESP32. The web pages haven't been recorded on the real board yet.
+I wrote and tested these in the browser simulator first. Then I uploaded `4-bme280/q3_real_readings_page` to the real ESP32 and opened its page in a browser, showing live readings from the soldered BME280.
 
 **Bugs fixed**
 
@@ -21,6 +21,8 @@ These sketches ran in the browser simulator, which has a simulated BME280, and c
 | `4-bme280/q3_real_readings_page` | Page said the sensor was fine when it was unplugged | Set `sensorOk` to `false` in that branch |
 | `4-bme280/q3_real_readings_page` | Pressure showed about 99210 instead of 992.1 | Divide by 100 to go from Pa to hPa |
 | `4-bme280/q3_real_readings_page` | Page type was `text.html` | `text/html` |
+
+**Problem on the real board:** the Serial Monitor filled with junk characters until the Arduino IDE froze. A small sketch that printed a counter and `millis()` once a second came through properly after restarting the IDE, so the board and cable were fine. It was most likely a stuck serial connection. I now close the Serial Monitor before uploading.
 
 ## 2026-12-29: Soldering and wiring the sensors
 

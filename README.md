@@ -2,7 +2,7 @@
 
 A small, low-budget, educational CubeSat built around an ESP32. The goal is to learn how the parts of a satellite work together by building one: sensing, logging, power and telemetry.
 
-**Status:** both sensors are soldered, wired and working on the breadboard. BME280 readings are in the telemetry packet and on a live web page in the simulator. MPU6050 code is next, then SD card logging.
+**Status:** both sensors are soldered, wired and working on the breadboard. BME280 readings are in the telemetry packet and on a live web page hosted by the ESP32. MPU6050 code is next, then SD card logging.
 
 ## Hardware
 
@@ -14,7 +14,7 @@ A small, low-budget, educational CubeSat built around an ESP32. The goal is to l
 | SD card | Data logging | Module here, not wired |
 | Battery / power | Standalone power | Planned |
 | GPS | Position | Planned |
-| Wireless telemetry | Live data to the ground | WiFi page works in the simulator |
+| Wireless telemetry | Live data to the ground | WiFi page works on the real board |
 | 3D-printed chassis | Structure | Planned |
 
 ## Roadmap
@@ -24,7 +24,7 @@ A small, low-budget, educational CubeSat built around an ESP32. The goal is to l
 - [x] Review of the basics
 - [x] Strings and structs
 - [x] Solder and wire the BME280 and MPU6050
-- [x] Host a live web page over WiFi (simulator)
+- [x] Host a live web page over WiFi
 - [x] Read the BME280
 - [ ] Read the MPU6050 and correct its resting error
 - [ ] Combine readings into a telemetry packet

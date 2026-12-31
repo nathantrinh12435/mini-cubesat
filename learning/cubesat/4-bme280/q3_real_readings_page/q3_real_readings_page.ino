@@ -64,7 +64,7 @@ String makePage(Packet p){
   page += "<p>Status: " + String(status) + "</p>";
   page += "<p>ID: "+ String(p.id) +"</p>";
   page += "<p>Temp: "+ String(p.temp, 1) + " C</p>";
-  page += "<p>Humidity: "+ String(p.hum, 1) +" %%</p>";
+  page += "<p>Humidity: "+ String(p.hum, 1) +" %</p>";
   page += "<p>Pressure: "+ String(p.pressure, 1) +" hPa</p>";
   page += "<p>ax: "+ String(p.ax, 1) +"</p>";
   page += "<p>ay: "+ String(p.ay, 1) +"</p>";
