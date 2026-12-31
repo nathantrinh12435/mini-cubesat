@@ -1,5 +1,9 @@
 # Mini CubeSat
 
+![ESP32, BME280 and MPU6050 wired up on two breadboards](images/breadboard.jpg)
+
+*ESP32 with the BME280 (top) and MPU6050 (bottom), sending live readings over WiFi.*
+
 A small, low-budget, educational CubeSat built around an ESP32. The goal is to learn how the parts of a satellite work together by building one: sensing, logging, power and telemetry.
 
 **Status:** both sensors are soldered, wired and working on the breadboard. BME280 readings are in the telemetry packet and on a live web page hosted by the ESP32. MPU6050 code is next, then SD card logging.
