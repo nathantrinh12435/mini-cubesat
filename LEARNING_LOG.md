@@ -2,6 +2,37 @@
 
 Newest entries first. Dates before December 24 come from when each sketch was last saved.
 
+## 2027-01-01: MPU6050 calibration and SD card troubleshooting
+
+- Read acceleration on all three axes with the MPU6050_light library, in g.
+- Corrected the sensor's resting error: average 100 readings while it sits flat at startup, then subtract that from every reading. The Z axis keeps 1 g, because gravity should still be there.
+- Put both sensors into one packet, converted acceleration to m/s², and showed it all on the web page.
+- Each sensor is checked separately, so if one is unplugged, the other keeps working and the page says so.
+
+These sketches ran in the simulator, both flat and tilted and with each sensor unplugged, and they compile for the ESP32. The combined page hasn't been recorded on the real board yet.
+
+**Bugs fixed**
+
+| Sketch | Problem | Fix |
+|---|---|---|
+| First MPU6050 read | Same number every second | Call `mpu.update()` before reading |
+| `5-mpu6050/q2_resting_error` | Averaged one reading 100 times instead of 100 readings | `mpu.update()` inside the loop |
+| `5-mpu6050/q3_both_sensors_page` | Totals weren't set to 0, so on a real board they could start with junk | Start them at `0` |
+| `5-mpu6050/q3_both_sensors_page` | Status always said OK, because it checked the temperature before reading it | Check it after the reading |
+
+**SD card: not working yet.** I wired a microSD module over SPI, and the card doesn't answer (every reply is `0xFF`). What I ruled out:
+
+| Checked | How | Result |
+|---|---|---|
+| Card format | Read it on a Mac | FAT32, good |
+| ESP32 data pins | Joined GPIO 23 to GPIO 19 and sent a byte to itself | Good |
+| All four data wires and ground | Took the module out and tested each wire from its row | Good |
+| 5 V power | The module's output drops when the 5 V wire is pulled | Good |
+| The module | Swapped in a second one | Same result |
+| The card | Tried a second card, 32 GB | Same result |
+
+Next: connect the module's pins directly with male-to-female wires, to rule out a bad connection inside the breadboard.
+
 ## 2026-12-30: WiFi, web pages and reading the BME280
 
 - Connected to WiFi, and blinked an LED until it was online.
