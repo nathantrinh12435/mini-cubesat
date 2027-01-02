@@ -9,7 +9,7 @@ Newest entries first. Dates before December 24 come from when each sketch was la
 - Put both sensors into one packet, converted acceleration to m/s², and showed it all on the web page.
 - Each sensor is checked separately, so if one is unplugged, the other keeps working and the page says so.
 
-These sketches ran in the simulator, both flat and tilted and with each sensor unplugged, and they compile for the ESP32. The combined page hasn't been recorded on the real board yet.
+I tested these in the simulator first, both flat and tilted and with each sensor unplugged. Then I ran `5-mpu6050/q3_both_sensors_page` on the real ESP32. Lying flat, it showed 0.16, 0.05 and 9.81 m/s², along with live temperature, humidity and pressure.
 
 **Bugs fixed**
 
